@@ -1,0 +1,24 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: flymessenger-app
+    working_dir: /var/www/html
+    volumes:
+      - ./:/var/www/html
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.docker
+    depends_on:
+      - signaling
+    command: ["/usr/local/bin/start-laravel.sh"]
+
+  signaling:
+    build:
+      context: .
+      dockerfile: docker/signaling/Dockerfile
+    container_name: flymessenger-signaling
+    ports:
+      - "6001:8080"
